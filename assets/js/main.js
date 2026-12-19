@@ -52,6 +52,23 @@
     }
   });
 
+  /* ---------- Dark mode ---------- */
+  var root = document.documentElement;
+  var themeToggle = document.getElementById("themeToggle");
+  function syncThemeToggle() {
+    var dark = root.classList.contains("dark");
+    var label = dark ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
+  }
+  themeToggle.addEventListener("click", function () {
+    var dark = root.classList.toggle("dark");
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    syncThemeToggle();
+  });
+  syncThemeToggle();
+
   /* ---------- Testimonials data ---------- */
   var testimonials = [
     { q: "Terima kasih buat bantuannya, DomaiNesians. \uD83D\uDE01", img: "domainesia.jpg", name: "DomaiNesia", role: "Indonesian web hosting company" },
