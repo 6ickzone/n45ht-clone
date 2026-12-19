@@ -388,6 +388,7 @@ html.dark .saas_banner_content p { color: #a8b6ca; }
 html.dark .saas_banner_img img { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6); }
 html.dark .client_title { color: #cbd5e1; }
 html.dark .min_client_area img { filter: brightness(0) invert(1); opacity: .55; }
+html.dark .min_client_area img[src$=".jpg"] { filter: invert(1); mix-blend-mode: screen; opacity: .8; }
 html.dark .min_client_area .item:hover img { opacity: .9; }
 
 html.dark .saas_features_img {
